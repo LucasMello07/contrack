@@ -1,0 +1,25 @@
+<svg width="217" height="102" viewBox="0 0 217 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_64_98" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="217" height="102">
+<line x1="60" y1="51" x2="-4.40932e-09" y2="51" stroke="white" stroke-width="12"/>
+<path d="M107 96C95.0653 96 83.6193 91.2589 75.1802 82.8198C66.7411 74.3807 62 62.9347 62 51C62 39.0653 66.7411 27.6193 75.1802 19.1802C83.6193 10.7411 95.0653 6 107 6" stroke="white" stroke-width="12"/>
+<path d="M107 72C101.43 72 96.089 69.7875 92.1508 65.8492C88.2125 61.911 86 56.5695 86 51C86 45.4305 88.2125 40.089 92.1508 36.1508C96.089 32.2125 101.43 30 107 30" stroke="white" stroke-width="12"/>
+<path d="M190 30C195.57 30 200.911 32.2125 204.849 36.1508C208.788 40.089 211 45.4305 211 51C211 56.5695 208.788 61.911 204.849 65.8492C200.911 69.7875 195.57 72 190 72" stroke="white" stroke-width="12"/>
+<path d="M106.5 24H176L166 36H106.5V24Z" fill="white"/>
+<path d="M142 34L142 78.5L130 78.5L130 34L142 34Z" fill="white"/>
+<path d="M190 36L180 36L190 24L190 36Z" fill="white"/>
+<path d="M156 36L166 36L156 48L156 36Z" fill="white"/>
+<path d="M156 78L166 78L156 66L156 78Z" fill="white"/>
+<path d="M180 48L170 48L180 36L180 48Z" fill="white"/>
+<path d="M170 57L163 57L170 48L170 57Z" fill="white"/>
+<path d="M174 57L163 57L174 70L174 57Z" fill="white"/>
+<path d="M181 70L174 70L181 78L181 70Z" fill="white"/>
+<rect x="180" y="36" width="25" height="35" fill="white"/>
+<rect x="170" y="48" width="20" height="17" fill="white"/>
+<rect x="174" y="65" width="20" height="5" fill="white"/>
+<rect x="181" y="70" width="9" height="8" fill="white"/>
+<rect x="107" y="66" width="10" height="12" fill="white"/>
+</mask>
+<g mask="url(#mask0_64_98)">
+<rect x="-92" y="-31" width="409" height="171" fill="white"/>
+</g>
+</svg>

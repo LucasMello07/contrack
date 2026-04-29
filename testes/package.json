@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "cypress": "^15.3.0",
+    "dotenv": "^17.2.3",
+    "mysql2": "^3.15.1"
+  },
+  "dependencies": {
+    "install": "^0.13.0"
+  }
+}

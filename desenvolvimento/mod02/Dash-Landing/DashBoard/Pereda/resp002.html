@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestão de Veículos de Comunicação</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #fff9fd;
+        color: #000;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400; /* Adjusted base weight for better readability */
+      }
+      /* Keep heavier weights for headings and specific elements */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      strong,
+      .fw-semibold,
+      .fw-bold,
+      .sidebar a,
+      .nav-tabs .nav-link.active {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600; /* Use semibold for general emphasis */
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .fw-bold {
+        font-weight: 700; /* Use bold for main headings */
+      }
+      .sidebar {
+        width: 250px;
+        background-color: #7e20d9;
+        height: 100vh;
+        position: fixed;
+        top: 0; /* Added top: 0 */
+        left: 0; /* Added left: 0 */
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        z-index: 1000;
+        overflow-y: visible; /* Changed to auto for better scroll handling */
+      }
+      .sidebar a {
+        color: #fff9fd;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        font-weight: 600; /* Ensure sidebar links use the specified weight */
+      }
+      .sidebar a:hover,
+      .sidebar .active {
+        /* Assuming .active class might be added dynamically */
+        color: #ff20d9;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      .content {
+        margin-left: 250px;
+        padding: 30px;
+        transition: margin-left 0.3s ease;
+        width: calc(100% - 250px); /* Ensure content takes remaining width */
+      }
+      .card {
+        background-color: white;
+        border: none;
+        color: #000;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(126, 32, 217, 0.1);
+      }
+      .text-purple {
+        color: #7e20d9;
+      }
+      .btn-purple {
+        background-color: #7e20d9;
+        color: white;
+        border-color: #7e20d9; /* Added border color */
+      }
+      .btn-purple:hover {
+        background-color: #6a1ac0;
+        color: white;
+        border-color: #6a1ac0; /* Added border color */
+      }
+      /* Custom outline button style */
+      .btn-outline-purple {
+        color: #7e20d9;
+        border-color: #7e20d9;
+      }
+      .btn-outline-purple:hover {
+        color: white;
+        background-color: #7e20d9;
+        border-color: #7e20d9;
+      }
+      .table-responsive {
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .table th {
+        background-color: #7e20d9;
+        color: white;
+        font-weight: 600; /* Added weight */
+      }
+      /* Bootstrap badge utilities replaced custom classes, so these are removed */
+      /* .badge-active { ... } */
+      /* .badge-inactive { ... } */
+      /* .badge-pending { ... } */
+
+      .nav-tabs {
+        border-bottom: 1px solid #dee2e6; /* Standard Bootstrap border */
+      }
+      .nav-tabs .nav-link {
+        color: #6c757d;
+        border: none; /* Remove default border */
+        border-bottom: 3px solid transparent; /* Add transparent border for alignment */
+        margin-bottom: -1px; /* Align with Bootstrap's border */
+        font-weight: 600;
+      }
+      .nav-tabs .nav-link.active {
+        color: #7e20d9;
+        font-weight: 700; /* Make active tab bolder */
+        background-color: transparent; /* Ensure no background */
+        border-color: transparent; /* Remove default border */
+        border-bottom-color: #7e20d9; /* Apply custom color to bottom border */
+      }
+      .nav-tabs .nav-link:hover {
+        border-bottom-color: #dee2e6; /* Slight feedback on hover */
+        color: #495057;
+      }
+
+      .contract-version {
+        border-left: 4px solid #7e20d9;
+      }
+      .sidebar.collapsed {
+        width: 80px;
+      }
+      .sidebar .link-text,
+      .sidebar .search-box,
+      .sidebar .profile-info {
+        transition: opacity 0.2s ease, visibility 0.2s ease; /* Added visibility transition */
+        opacity: 1;
+        visibility: visible;
+      }
+      .sidebar.collapsed .link-text,
+      .sidebar.collapsed .search-box,
+      .sidebar.collapsed .profile-info {
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden; /* Hide completely */
+      }
+      .sidebar img.logo {
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease, width 0.3s ease; /* Added width transition */
+        display: block; /* Ensure block display */
+        margin-left: auto; /* Center when collapsed */
+        margin-right: auto; /* Center when collapsed */
+      }
+      .sidebar.collapsed img.logo {
+        width: 50px; /* Adjust size when collapsed */
+        transform: none; /* Reset transform if not needed */
+      }
+      .profile-box {
+        padding: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2); /* Added separator */
+      }
+      .sidebar.collapsed .profile-box {
+        justify-content: center;
+        padding: 15px 0; /* Adjust padding */
+      }
+      .sidebar.collapsed .profile-box img {
+        margin-right: 0 !important; /* Remove margin when collapsed */
+      }
+
+      /* Botão de toggle redondo */
+      .toggle-button {
+        position: absolute;
+        top: 50%;
+        right: -15px;
+        transform: translateY(-50%);
+        background-color: #ffffff;
+        border: 2px solid #7e20d9;
+        color: #7e20d9;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        z-index: 1001;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2em; /* Adjusted size */
+        line-height: 1; /* Ensure icon centering */
+        /*transition: background-color 0.3s ease, color 0.3s ease,
+          transform 0.3s ease; */
+      }
+      .toggle-button:hover {
+        background-color: #ff20d9;
+        color: white;
+        border-color: #ff20d9;
+      }
+      /*.sidebar.collapsed .toggle-button {
+        transform: translateY(-50%) rotate(180deg);  Rotate arrow 
+      }
+      */
+
+      .sidebar.collapsed ~ .content {
+        margin-left: 80px;
+        width: calc(100% - 80px); /* Adjust content width */
+      }
+
+      /* Responsividade */
+      @media (max-width: 991.98px) {
+        /* Target Bootstrap's lg breakpoint */
+        .sidebar {
+          transform: translateX(-100%);
+          width: 280px; /* Consistent width for mobile */
+          height: 100%; /* Ensure full height */
+          position: fixed; /* Ensure it stays fixed */
+          z-index: 1040; /* Ensure it's above content */
+        }
+        .sidebar.show {
+          transform: translateX(0);
+          box-shadow: 0 0 15px rgba(0, 0, 0, 0.3); /* Darker shadow when open */
+        }
+        /* Collapsed state should not affect mobile view */
+        .sidebar.collapsed {
+          transform: translateX(-100%);
+          width: 280px; /* Keep mobile width */
+        }
+        .sidebar.collapsed.show {
+          transform: translateX(0);
+        }
+
+        .content {
+          margin-left: 0;
+          width: 100%; /* Full width on mobile */
+        }
+        .toggle-button {
+          display: none; /* Hide desktop toggle */
+        }
+        .mobile-menu-btn {
+          display: block !important; /* Ensure visibility */
+          position: fixed;
+          top: 15px;
+          left: 15px;
+          z-index: 1050; /* Above sidebar */
+          background: #7e20d9;
+          color: white;
+          border: none;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          font-size: 20px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .mobile-menu-btn i {
+          transition: transform 0.3s ease;
+        }
+        /* Change icon to 'X' when open */
+        .sidebar.show + .content .mobile-menu-btn i::before {
+          content: "\f00d"; /* FontAwesome times icon */
+        }
+
+        .dashboard-header {
+          margin-top: 70px; /* Adjust for mobile button */
+          padding: 0 15px; /* Add padding for mobile */
+        }
+        .content {
+          padding: 20px 15px 70px 15px; /* Add bottom padding */
+        }
+        .quick-stats .col-md-3 {
+          /* Target the original desktop column size */
+          margin-bottom: 15px;
+        }
+        /* Ensure logo is visible and sized correctly on mobile */
+        .sidebar img.logo {
+          width: auto; /* Reset width */
+          max-width: 180px; /* Limit max width */
+          margin-left: 0; /* Reset centering */
+          margin-right: 0;
+        }
+        .sidebar.collapsed img.logo {
+          /* Reset collapsed logo style for mobile */
+          width: auto;
+          max-width: 180px;
+        }
+      }
+
+      /* Ajustes para tabelas em mobile */
+      @media (max-width: 767.98px) {
+        /* Target Bootstrap's md breakpoint */
+        .table-responsive {
+          border-radius: 10px;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        table {
+          width: 100%;
+          /* min-width removed as table-responsive handles it */
+        }
+        /* Improve nav-tabs scrolling on mobile */
+        .nav-tabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          white-space: nowrap;
+          padding-bottom: 10px; /* Space for scrollbar */
+          border-bottom: none; /* Remove container border */
+        }
+        .nav-tabs .nav-item {
+          display: inline-block; /* Ensure items stay inline */
+          float: none;
+        }
+        .nav-tabs .nav-link {
+          padding: 0.5rem 1rem; /* Adjust padding */
+        }
+        .dashboard-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        /* Stack product/service tables */
+        #products-services .row > div {
+          margin-bottom: 30px;
+        }
+        #products-services .row > div:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      /* Ajustes para modais em mobile */
+      @media (max-width: 575.98px) {
+        /* Target Bootstrap's sm breakpoint */
+        .modal-dialog {
+          margin: 10px;
+        }
+        .modal-content {
+          border-radius: 15px;
+        }
+        .modal-body {
+          padding: 15px;
+        }
+        .modal-header,
+        .modal-footer {
+          padding: 10px 15px;
+        }
+        /* Stack quick stats fully */
+        .quick-stats .col-6 {
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+      }
+
+      .profile-box .profile-info strong {
+        color: #fff9fd; /* Cor principal dos links/icones da sidebar */
+        font-weight: 700; /* Garante que o nome principal seja negrito */
+        /* Garante que não haja opacidade extra */
+        opacity: 1;
+      }
+
+      .profile-box .profile-info div {
+        /* Estiliza o 'Super Admin' */
+        color: #fff9fd; /* Cor principal dos links/icones da sidebar */
+        font-size: 0.8rem; /* Mantém o tamanho pequeno */
+        opacity: 0.75; /* Deixa um pouco mais suave (similar ao text-white-50) */
+        font-weight: 400; /* Garante peso normal da fonte */
+      }
+    </style>
+  </head>
+  <body>
+    <button id="mobileMenuBtn" class="mobile-menu-btn d-lg-none">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="d-flex">
+      <div id="sidebar" class="sidebar d-flex flex-column p-3">
+        <img
+          src="Logo Branca.png"
+          id="sidebarLogo"
+          alt="Logo Contrack"
+          class="logo align-self-start mb-4"
+        />
+        <input
+          type="text"
+          class="form-control mb-3 search-box"
+          placeholder="Pesquisar..."
+          aria-label="Pesquisar"
+        />
+
+        <nav class="nav flex-column flex-grow-1">
+          <a class="nav-link" href="#" title="Dashboard">
+            <i class="fas fa-home fa-fw"></i>
+            <span class="link-text">Dashboard</span>
+          </a>
+          <a class="nav-link" href="#vehicle-management" title="Veículos">
+            <i class="fas fa-broadcast-tower fa-fw"></i>
+            <span class="link-text">Veículos</span>
+          </a>
+          <a class="nav-link" href="#client-management" title="Clientes">
+            <i class="fas fa-users fa-fw"></i>
+            <span class="link-text">Clientes</span>
+          </a>
+          <a
+            class="nav-link"
+            href="#products-services"
+            title="Produtos/Serviços"
+          >
+            <i class="fas fa-box-open fa-fw"></i>
+            <span class="link-text">Produtos/Serviços</span>
+          </a>
+          <a class="nav-link" href="#contract-management" title="Contratos">
+            <i class="fas fa-file-contract fa-fw"></i>
+            <span class="link-text">Contratos</span>
+          </a>
+        </nav>
+
+        <hr class="text-white-50" />
+        <nav class="nav flex-column mb-3">
+          <a class="nav-link" href="#" title="Configurações">
+            <i class="fas fa-cog fa-fw"></i>
+            <span class="link-text">Configurações</span>
+          </a>
+          <a class="nav-link" href="#" title="Ajuda">
+            <i class="fas fa-question-circle fa-fw"></i>
+            <span class="link-text">Ajuda</span>
+          </a>
+        </nav>
+
+        <div class="profile-box d-flex align-items-center">
+          <img
+            src="https://i.pravatar.cc/40?img=1"
+            class="rounded-circle me-2 flex-shrink-0"
+            width="40"
+            height="40"
+            alt="Avatar do Administrador"
+          />
+          <div class="profile-info overflow-hidden">
+            <strong class="d-block text-truncate">Administrador</strong>
+            <div>Super Admin</div>
+          </div>
+        </div>
+
+        <button id="toggleSidebar" class="toggle-button d-none d-lg-flex">
+          <i id="toggleIcon" class="fas fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <div class="content">
+        <header
+          class="d-flex justify-content-between align-items-center mb-4 dashboard-header"
+        >
+          <h2 class="h4 mb-0">Dashboard de Gestão</h2>
+          <div class="d-flex align-items-center gap-3">
+            <button
+              type="button"
+              class="btn btn-link text-secondary position-relative"
+            >
+              <i class="fas fa-bell fs-5"></i>
+              <span
+                class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"
+              >
+                <span class="visually-hidden">Novas notificações</span>
+              </span>
+            </button>
+          </div>
+        </header>
+
+        <section class="row g-3 g-lg-4 mb-4 quick-stats">
+          <div class="col-md-3 col-6">
+            <div class="card p-3 text-center h-100">
+              <div class="mb-2">
+                <i class="fas fa-broadcast-tower text-purple fa-2x"></i>
+              </div>
+              <div class="fw-semibold">Veículos Ativos</div>
+              <h3 class="my-1">24</h3>
+              <small class="text-success">
+                <i class="fas fa-arrow-up me-1"></i>+2 este mês
+              </small>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card p-3 text-center h-100">
+              <div class="mb-2">
+                <i class="fas fa-users fa-2x text-purple"></i>
+              </div>
+              <div class="fw-semibold">Clientes Ativos</div>
+              <h3 class="my-1">156</h3>
+              <small class="text-success">
+                <i class="fas fa-arrow-up me-1"></i>+12 este mês
+              </small>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card p-3 text-center h-100">
+              <div class="mb-2">
+                <i class="fas fa-file-contract fa-2x text-purple"></i>
+              </div>
+              <div class="fw-semibold">Contratos Ativos</div>
+              <h3 class="my-1">89</h3>
+              <small class="text-success">
+                <i class="fas fa-arrow-up me-1"></i>+5 este mês
+              </small>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="card p-3 text-center h-100">
+              <div class="mb-2">
+                <i class="fas fa-exclamation-circle fa-2x text-purple"></i>
+              </div>
+              <div class="fw-semibold">Pendências</div>
+              <h3 class="my-1">7</h3>
+              <small class="text-danger">
+                <i class="fas fa-arrow-up me-1"></i>+2 esta semana
+              </small>
+            </div>
+          </div>
+        </section>
+
+        <section class="card p-3 p-lg-4 mb-4" id="vehicle-management">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"
+          >
+            <h4 class="h5 mb-0 fw-bold">
+              <i class="fas fa-broadcast-tower me-2 text-purple"></i> Gestão de
+              Veículos
+            </h4>
+            <button
+              class="btn btn-purple btn-sm"
+              data-bs-toggle="modal"
+              data-bs-target="#addVehicleModal"
+            >
+              <i class="fas fa-plus me-1"></i> Adicionar Veículo
+            </button>
+          </div>
+
+          <ul class="nav nav-tabs mb-4" id="vehicleTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="all-vehicles-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#all-vehicles"
+                type="button"
+                role="tab"
+                aria-controls="all-vehicles"
+                aria-selected="true"
+              >
+                Todos
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="active-vehicles-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#active-vehicles"
+                type="button"
+                role="tab"
+                aria-controls="active-vehicles"
+                aria-selected="false"
+              >
+                Ativos
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="inactive-vehicles-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#inactive-vehicles"
+                type="button"
+                role="tab"
+                aria-controls="inactive-vehicles"
+                aria-selected="false"
+              >
+                Inativos
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="vehicleTabsContent">
+            <div
+              class="tab-pane fade show active"
+              id="all-vehicles"
+              role="tabpanel"
+              aria-labelledby="all-vehicles-tab"
+            >
+              <div class="table-responsive">
+                <table
+                  class="table table-hover table-striped align-middle text-center"
+                >
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Tipo</th>
+                      <th>Cidade/UF</th>
+                      <th>Status</th>
+                      <th>Data Cadastro</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Rádio FM 98.5</td>
+                      <td>Rádio FM</td>
+                      <td>São Paulo/SP</td>
+                      <td><span class="badge bg-success">Ativo</span></td>
+                      <td>15/03/2023</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-secondary"
+                          title="Visualizar"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-danger"
+                          title="Inativar"
+                        >
+                          <i class="fas fa-ban"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>TV Cultura</td>
+                      <td>Televisão</td>
+                      <td>Rio de Janeiro/RJ</td>
+                      <td><span class="badge bg-success">Ativo</span></td>
+                      <td>22/05/2023</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-secondary"
+                          title="Visualizar"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-danger"
+                          title="Inativar"
+                        >
+                          <i class="fas fa-ban"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Jornal O Estado</td>
+                      <td>Jornal</td>
+                      <td>Belo Horizonte/MG</td>
+                      <td><span class="badge bg-danger">Inativo</span></td>
+                      <td>10/01/2023</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-secondary"
+                          title="Visualizar"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-success"
+                          title="Ativar"
+                        >
+                          <i class="fas fa-check"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div
+              class="tab-pane fade"
+              id="active-vehicles"
+              role="tabpanel"
+              aria-labelledby="active-vehicles-tab"
+            >
+              <div class="table-responsive">
+                <table
+                  class="table table-hover table-striped align-middle text-center"
+                >
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Tipo</th>
+                      <th>Cidade/UF</th>
+                      <th>Status</th>
+                      <th>Data Cadastro</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Rádio FM 98.5</td>
+                      <td>Rádio FM</td>
+                      <td>São Paulo/SP</td>
+                      <td><span class="badge bg-success">Ativo</span></td>
+                      <td>15/03/2023</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-secondary"
+                          title="Visualizar"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-danger"
+                          title="Inativar"
+                        >
+                          <i class="fas fa-ban"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>TV Cultura</td>
+                      <td>Televisão</td>
+                      <td>Rio de Janeiro/RJ</td>
+                      <td><span class="badge bg-success">Ativo</span></td>
+                      <td>22/05/2023</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-secondary"
+                          title="Visualizar"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-danger"
+                          title="Inativar"
+                        >
+                          <i class="fas fa-ban"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div
+              class="tab-pane fade"
+              id="inactive-vehicles"
+              role="tabpanel"
+              aria-labelledby="inactive-vehicles-tab"
+            >
+              <div class="table-responsive">
+                <table
+                  class="table table-hover table-striped align-middle text-center"
+                >
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Tipo</th>
+                      <th>Cidade/UF</th>
+                      <th>Status</th>
+                      <th>Data Cadastro</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Jornal O Estado</td>
+                      <td>Jornal</td>
+                      <td>Belo Horizonte/MG</td>
+                      <td><span class="badge bg-danger">Inativo</span></td>
+                      <td>10/01/2023</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-secondary"
+                          title="Visualizar"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-success"
+                          title="Ativar"
+                        >
+                          <i class="fas fa-check"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card p-3 p-lg-4 mb-4" id="client-management">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"
+          >
+            <h4 class="h5 mb-0 fw-bold">
+              <i class="fas fa-users me-2 text-purple"></i> Clientes Comerciais
+            </h4>
+            <div class="input-group" style="max-width: 300px">
+              <input
+                type="search"
+                class="form-control form-control-sm"
+                placeholder="Pesquisar cliente..."
+                aria-label="Pesquisar cliente"
+              />
+              <button class="btn btn-purple btn-sm" type="button">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table
+              class="table table-hover table-striped align-middle text-center"
+            >
+              <thead>
+                <tr>
+                  <th>Nome/Razão Social</th>
+                  <th>CNPJ/CPF</th>
+                  <th>Veículo Vinculado</th>
+                  <th>Contratos</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Empresa ABC Ltda</td>
+                  <td>12.345.678/0001-99</td>
+                  <td>Rádio FM 98.5</td>
+                  <td class="text-nowrap">
+                    <span class="badge bg-success me-1">2 ativos</span>
+                    <span class="badge bg-warning text-dark">1 pendente</span>
+                  </td>
+                  <td><span class="badge bg-success">Ativo</span></td>
+                  <td>
+                    <button
+                      class="btn btn-sm btn-purple"
+                      data-bs-toggle="modal"
+                      data-bs-target="#clientDetailsModal"
+                    >
+                      <i class="fas fa-file-alt me-1"></i> Detalhes
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Comércio XYZ</td>
+                  <td>987.654.321-00</td>
+                  <td>TV Cultura</td>
+                  <td><span class="badge bg-success">1 ativo</span></td>
+                  <td><span class="badge bg-success">Ativo</span></td>
+                  <td>
+                    <button
+                      class="btn btn-sm btn-purple"
+                      data-bs-toggle="modal"
+                      data-bs-target="#clientDetailsModal"
+                    >
+                      <i class="fas fa-file-alt me-1"></i> Detalhes
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card p-3 p-lg-4 mb-4" id="products-services">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"
+          >
+            <h4 class="h5 mb-0 fw-bold">
+              <i class="fas fa-box-open me-2 text-purple"></i> Produtos e
+              Serviços
+            </h4>
+            <div class="d-flex gap-2 flex-wrap">
+              <button
+                class="btn btn-purple btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#addProductModal"
+              >
+                <i class="fas fa-plus me-1"></i> Novo Produto
+              </button>
+              <button
+                class="btn btn-outline-purple btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#addServiceModal"
+              >
+                <i class="fas fa-plus me-1"></i> Novo Serviço
+              </button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-6">
+              <h5 class="mb-3">
+                <i class="fas fa-box me-2 text-purple"></i> Produtos
+              </h5>
+              <div class="table-responsive">
+                <table
+                  class="table table-hover table-striped text-center align-middle"
+                >
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Tipo</th>
+                      <th>Valor</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Anúncio 30s</td>
+                      <td>Áudio</td>
+                      <td>R$ 150,00</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-danger"
+                          title="Excluir"
+                        >
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Banner Site</td>
+                      <td>Visual</td>
+                      <td>R$ 300,00</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-danger"
+                          title="Excluir"
+                        >
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <h5 class="mb-3">
+                <i class="fas fa-concierge-bell me-2 text-purple"></i> Serviços
+              </h5>
+              <div class="table-responsive">
+                <table
+                  class="table table-hover table-striped text-center align-middle"
+                >
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>Descrição</th>
+                      <th>Valor</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Cobertura Evento</td>
+                      <td>Reportagem completa</td>
+                      <td>R$ 1.200,00</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-danger"
+                          title="Excluir"
+                        >
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Entrevista</td>
+                      <td>15 minutos no ar</td>
+                      <td>R$ 800,00</td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                        >
+                          <i class="fas fa-edit"></i>
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-danger"
+                          title="Excluir"
+                        >
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card p-3 p-lg-4" id="contract-management">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"
+          >
+            <h4 class="h5 mb-0 fw-bold">
+              <i class="fas fa-file-contract me-2 text-purple"></i> Termos
+              Contratuais
+            </h4>
+            <button
+              class="btn btn-purple btn-sm"
+              data-bs-toggle="modal"
+              data-bs-target="#addContractModal"
+            >
+              <i class="fas fa-plus me-1"></i> Novo Termo
+            </button>
+          </div>
+
+          <form class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label for="contractFilter" class="form-label"
+                >Filtrar por Veículo:</label
+              >
+              <select class="form-select form-select-sm" id="contractFilter">
+                <option selected>Todos os veículos</option>
+                <option>Rádio FM 98.5</option>
+                <option>TV Cultura</option>
+                <option>Jornal O Estado</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="dateFrom" class="form-label">De:</label>
+              <input
+                type="date"
+                class="form-control form-control-sm"
+                id="dateFrom"
+              />
+            </div>
+            <div class="col-md-4">
+              <label for="dateTo" class="form-label">Até:</label>
+              <input
+                type="date"
+                class="form-control form-control-sm"
+                id="dateTo"
+              />
+            </div>
+          </form>
+
+          <div class="list-group">
+            <div
+              class="list-group-item list-group-item-action contract-version p-3 mb-2"
+            >
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="h6 mb-1 fw-bold">Termo Padrão - Rádio FM</h5>
+                <small class="text-muted">Versão 3.1</small>
+              </div>
+              <p class="mb-1 small">
+                Cláusulas padrão para contratos de veículos de rádio FM
+              </p>
+              <small class="text-muted d-block mb-2"
+                >Atualizado em: 15/06/2023</small
+              >
+              <div>
+                <button class="btn btn-sm btn-outline-primary me-1">
+                  <i class="fas fa-eye me-1"></i>Visualizar
+                </button>
+                <button class="btn btn-sm btn-outline-secondary me-1">
+                  <i class="fas fa-history me-1"></i>Histórico
+                </button>
+                <button class="btn btn-sm btn-outline-success">
+                  <i class="fas fa-file-download me-1"></i>Baixar
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="list-group-item list-group-item-action contract-version p-3"
+            >
+              <div class="d-flex w-100 justify-content-between">
+                <h5 class="h6 mb-1 fw-bold">Termo Especial - Eventos</h5>
+                <small class="text-muted">Versão 1.2</small>
+              </div>
+              <p class="mb-1 small">
+                Termo específico para cobertura de eventos
+              </p>
+              <small class="text-muted d-block mb-2"
+                >Atualizado em: 05/05/2023</small
+              >
+              <div>
+                <button class="btn btn-sm btn-outline-primary me-1">
+                  <i class="fas fa-eye me-1"></i>Visualizar
+                </button>
+                <button class="btn btn-sm btn-outline-secondary me-1">
+                  <i class="fas fa-history me-1"></i>Histórico
+                </button>
+                <button class="btn btn-sm btn-outline-success">
+                  <i class="fas fa-file-download me-1"></i>Baixar
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="addVehicleModal"
+      tabindex="-1"
+      aria-labelledby="addVehicleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addVehicleModalLabel">
+              Cadastrar Novo Veículo
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addVehicleForm">
+              <div class="row mb-3">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label for="vehicleName" class="form-label"
+                    >Nome do Veículo <span class="text-danger">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="vehicleName"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="vehicleType" class="form-label"
+                    >Tipo de Veículo <span class="text-danger">*</span></label
+                  >
+                  <select class="form-select" id="vehicleType" required>
+                    <option value="" selected disabled>Selecione...</option>
+                    <option value="radio">Rádio</option>
+                    <option value="tv">Televisão</option>
+                    <option value="newspaper">Jornal</option>
+                    <option value="magazine">Revista</option>
+                    <option value="digital">Digital</option>
+                    <option value="other">Outro</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label for="vehicleCity" class="form-label"
+                    >Cidade <span class="text-danger">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="vehicleCity"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="vehicleState" class="form-label"
+                    >Estado <span class="text-danger">*</span></label
+                  >
+                  <select class="form-select" id="vehicleState" required>
+                    <option value="" selected disabled>Selecione...</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="vehicleDescription" class="form-label"
+                  >Descrição</label
+                >
+                <textarea
+                  class="form-control"
+                  id="vehicleDescription"
+                  rows="3"
+                ></textarea>
+              </div>
+              <div class="form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="vehicleActive"
+                  checked
+                />
+                <label class="form-check-label" for="vehicleActive"
+                  >Ativo</label
+                >
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" form="addVehicleForm" class="btn btn-purple">
+              Salvar Veículo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="clientDetailsModal"
+      tabindex="-1"
+      aria-labelledby="clientDetailsModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="clientDetailsModalLabel">
+              Detalhes do Cliente: <span class="fw-bold">Empresa ABC Ltda</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <ul class="nav nav-tabs mb-3" id="clientTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  id="info-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#client-info"
+                  type="button"
+                  role="tab"
+                  aria-controls="client-info"
+                  aria-selected="true"
+                >
+                  Informações
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="contracts-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#client-contracts"
+                  type="button"
+                  role="tab"
+                  aria-controls="client-contracts"
+                  aria-selected="false"
+                >
+                  Contratos
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="history-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#client-history"
+                  type="button"
+                  role="tab"
+                  aria-controls="client-history"
+                  aria-selected="false"
+                >
+                  Histórico
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="clientTabsContent">
+              <div
+                class="tab-pane fade show active"
+                id="client-info"
+                role="tabpanel"
+                aria-labelledby="info-tab"
+              >
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <h6 class="text-purple fw-bold">Dados Cadastrais</h6>
+                    <dl class="row mb-0">
+                      <dt class="col-sm-5">Nome/Razão Social:</dt>
+                      <dd class="col-sm-7">Empresa ABC Ltda</dd>
+
+                      <dt class="col-sm-5">CNPJ/CPF:</dt>
+                      <dd class="col-sm-7">12.345.678/0001-99</dd>
+
+                      <dt class="col-sm-5">E-mail:</dt>
+                      <dd class="col-sm-7">contato@empresaabc.com.br</dd>
+
+                      <dt class="col-sm-5">Endereço:</dt>
+                      <dd class="col-sm-7">
+                        Rua Exemplo, 123 - Centro, São Paulo/SP
+                      </dd>
+                    </dl>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <h6 class="text-purple fw-bold">Contato</h6>
+                    <dl class="row mb-0">
+                      <dt class="col-sm-5">Telefone:</dt>
+                      <dd class="col-sm-7">(11) 98765-4321</dd>
+
+                      <dt class="col-sm-5">Responsável:</dt>
+                      <dd class="col-sm-7">João da Silva</dd>
+
+                      <dt class="col-sm-5">Cargo:</dt>
+                      <dd class="col-sm-7">Gerente de Marketing</dd>
+                    </dl>
+                  </div>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-end">
+                  <button class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-edit me-1"></i> Editar Cliente
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="tab-pane fade"
+                id="client-contracts"
+                role="tabpanel"
+                aria-labelledby="contracts-tab"
+              >
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <h6 class="text-purple fw-bold mb-0">Contratos Vinculados</h6>
+                  <button
+                    class="btn btn-sm btn-purple"
+                    data-bs-toggle="modal"
+                    data-bs-target="#linkContractModal"
+                  >
+                    <i class="fas fa-link me-1"></i> Vincular Contrato Existente
+                  </button>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover table-striped align-middle">
+                    <thead>
+                      <tr>
+                        <th>Nº Contrato</th>
+                        <th>Tipo</th>
+                        <th>Produto/Serviço</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                        <th>Vencimento</th>
+                        <th>Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>CT2023-001</td>
+                        <td>Anúncio</td>
+                        <td>Anúncio 30s (Rádio FM 98.5)</td>
+                        <td>R$ 1.500,00</td>
+                        <td><span class="badge bg-success">Ativo</span></td>
+                        <td>15/12/2023</td>
+                        <td class="text-nowrap">
+                          <button
+                            class="btn btn-sm btn-outline-secondary"
+                            title="Detalhes Contrato"
+                          >
+                            <i class="fas fa-eye"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-danger"
+                            title="Desvincular"
+                          >
+                            <i class="fas fa-unlink"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>CT2023-045</td>
+                        <td>Serviço</td>
+                        <td>Cobertura Evento (TV Cultura)</td>
+                        <td>R$ 3.200,00</td>
+                        <td><span class="badge bg-success">Ativo</span></td>
+                        <td>30/11/2023</td>
+                        <td class="text-nowrap">
+                          <button
+                            class="btn btn-sm btn-outline-secondary"
+                            title="Detalhes Contrato"
+                          >
+                            <i class="fas fa-eye"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-danger"
+                            title="Desvincular"
+                          >
+                            <i class="fas fa-unlink"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>CT2023-078</td>
+                        <td>Anúncio</td>
+                        <td>Banner Site (Digital)</td>
+                        <td>R$ 900,00</td>
+                        <td>
+                          <span class="badge bg-warning text-dark"
+                            >Pendente</span
+                          >
+                        </td>
+                        <td>-</td>
+                        <td class="text-nowrap">
+                          <button
+                            class="btn btn-sm btn-outline-secondary"
+                            title="Detalhes Contrato"
+                          >
+                            <i class="fas fa-eye"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-success"
+                            title="Aprovar"
+                          >
+                            <i class="fas fa-check"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-danger ms-1"
+                            title="Rejeitar"
+                          >
+                            <i class="fas fa-times"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div
+                class="tab-pane fade"
+                id="client-history"
+                role="tabpanel"
+                aria-labelledby="history-tab"
+              >
+                <h6 class="text-purple fw-bold mb-3">
+                  Histórico de Interações
+                </h6>
+                <div class="list-group">
+                  <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">Contrato CT2023-045 criado</h6>
+                      <small class="text-muted">15/10/2023</small>
+                    </div>
+                    <p class="mb-1 small">
+                      Vincularam o contrato de Cobertura de Evento.
+                    </p>
+                    <small class="text-muted">Por: Administrador</small>
+                  </a>
+                  <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">Contato telefônico realizado</h6>
+                      <small class="text-muted">12/09/2023</small>
+                    </div>
+                    <p class="mb-1 small">
+                      Ligação para discutir detalhes do contrato CT2023-001.
+                      Cliente confirmou interesse.
+                    </p>
+                    <small class="text-muted">Por: Vendedor X</small>
+                  </a>
+                  <a href="#" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                      <h6 class="mb-1">Dados cadastrais atualizados</h6>
+                      <small class="text-muted">10/09/2023</small>
+                    </div>
+                    <p class="mb-1 small">Endereço atualizado via sistema.</p>
+                    <small class="text-muted">Por: Sistema</small>
+                  </a>
+                </div>
+                <div class="mt-3">
+                  <textarea
+                    class="form-control form-control-sm mb-2"
+                    rows="2"
+                    placeholder="Adicionar nova nota ao histórico..."
+                  ></textarea>
+                  <button class="btn btn-sm btn-outline-secondary">
+                    Adicionar Nota
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Fechar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="addProductModal"
+      tabindex="-1"
+      aria-labelledby="addProductModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addProductModalLabel">Novo Produto</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addProductForm">
+              <div class="mb-3">
+                <label for="productName" class="form-label"
+                  >Nome do Produto <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="productName"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="productType" class="form-label"
+                  >Tipo <span class="text-danger">*</span></label
+                >
+                <select class="form-select" id="productType" required>
+                  <option value="" selected disabled>Selecione...</option>
+                  <option value="audio">Áudio</option>
+                  <option value="visual">Visual</option>
+                  <option value="digital">Digital</option>
+                  <option value="print">Impresso</option>
+                  <option value="combo">Combo</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="productValue" class="form-label"
+                  >Valor (R$) <span class="text-danger">*</span></label
+                >
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  class="form-control"
+                  id="productValue"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="productDescription" class="form-label"
+                  >Descrição</label
+                >
+                <textarea
+                  class="form-control"
+                  id="productDescription"
+                  rows="3"
+                ></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" form="addProductForm" class="btn btn-purple">
+              Salvar Produto
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="addServiceModal"
+      tabindex="-1"
+      aria-labelledby="addServiceModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addServiceModalLabel">Novo Serviço</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addServiceForm">
+              <div class="mb-3">
+                <label for="serviceName" class="form-label"
+                  >Nome do Serviço <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="serviceName"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="serviceCategory" class="form-label"
+                  >Categoria</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="serviceCategory"
+                  placeholder="Ex: Cobertura, Entrevista, Consultoria"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="serviceValue" class="form-label"
+                  >Valor (R$) <span class="text-danger">*</span></label
+                >
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  class="form-control"
+                  id="serviceValue"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="serviceDescription" class="form-label"
+                  >Descrição Detalhada</label
+                >
+                <textarea
+                  class="form-control"
+                  id="serviceDescription"
+                  rows="3"
+                ></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" form="addServiceForm" class="btn btn-purple">
+              Salvar Serviço
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="addContractModal"
+      tabindex="-1"
+      aria-labelledby="addContractModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addContractModalLabel">
+              Novo Termo Contratual
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addContractForm">
+              <div class="row mb-3">
+                <div class="col-md-8 mb-3 mb-md-0">
+                  <label for="contractName" class="form-label"
+                    >Nome do Termo <span class="text-danger">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="contractName"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="contractVersion" class="form-label"
+                    >Versão <span class="text-danger">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="contractVersion"
+                    placeholder="Ex: 1.0"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label for="contractVehicleScope" class="form-label"
+                    >Aplicável a Veículo(s)</label
+                  >
+                  <select class="form-select" id="contractVehicleScope">
+                    <option value="all" selected>Todos os veículos</option>
+                    <option value="radio">Apenas Rádio</option>
+                    <option value="tv">Apenas TV</option>
+                    <option value="print">Apenas Impresso</option>
+                    <option value="digital">Apenas Digital</option>
+                    <option value="specific">
+                      Veículo Específico (Selecionar)
+                    </option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="contractType" class="form-label"
+                    >Tipo de Termo <span class="text-danger">*</span></label
+                  >
+                  <select class="form-select" id="contractType" required>
+                    <option value="" selected disabled>Selecione...</option>
+                    <option value="standard">Padrão</option>
+                    <option value="special">Especial</option>
+                    <option value="event">Evento</option>
+                    <option value="nda">
+                      Acordo de Confidencialidade (NDA)
+                    </option>
+                    <option value="addendum">Aditivo</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="contractContent" class="form-label"
+                  >Conteúdo / Cláusulas
+                  <span class="text-danger">*</span></label
+                >
+                <textarea
+                  class="form-control"
+                  id="contractContent"
+                  rows="10"
+                  placeholder="Insira o texto completo do termo contratual aqui..."
+                  required
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="contractFile" class="form-label"
+                  >Anexar Modelo (.pdf, .docx)</label
+                >
+                <input
+                  class="form-control"
+                  type="file"
+                  id="contractFile"
+                  accept=".pdf,.doc,.docx"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" form="addContractForm" class="btn btn-purple">
+              Salvar Termo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="linkContractModal"
+      tabindex="-1"
+      aria-labelledby="linkContractModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="linkContractModalLabel">
+              Vincular Contrato Existente
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Selecione o contrato para vincular a este cliente:</p>
+            <select class="form-select">
+              <option selected>Selecione um contrato...</option>
+              <option>CT2024-101 - Anúncio Banner - Outra Empresa</option>
+              <option>CT2024-102 - Serviço Consultoria - Cliente XPTO</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="button" class="btn btn-purple">Vincular</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Ativar tooltips
+        var tooltipTriggerList = [].slice.call(
+          document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        );
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Sidebar toggle logic
+        const toggleBtn = document.getElementById("toggleSidebar");
+        const toggleIcon = document.getElementById("toggleIcon"); // Now the <i> element
+        const sidebar = document.getElementById("sidebar");
+        const logo = document.getElementById("sidebarLogo");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const content = document.querySelector(".content"); // Get content area
+
+        // Desktop toggle
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            sidebar.classList.toggle("collapsed");
+            const isCollapsed = sidebar.classList.contains("collapsed");
+
+            // Change icon based on state
+            if (isCollapsed) {
+              toggleIcon.classList.remove("fa-chevron-left");
+              toggleIcon.classList.add("fa-chevron-right");
+              logo.src = "Icone Branco.png"; // Smaller logo
+            } else {
+              toggleIcon.classList.remove("fa-chevron-right");
+              toggleIcon.classList.add("fa-chevron-left");
+              logo.src = "Logo Branca.png"; // Original logo
+            }
+          });
+        }
+
+        // Mobile toggle
+        if (mobileMenuBtn) {
+          mobileMenuBtn.addEventListener("click", () => {
+            sidebar.classList.toggle("show");
+            // Optional: Add overlay to content when sidebar is open on mobile
+            if (sidebar.classList.contains("show")) {
+              if (!document.querySelector(".sidebar-overlay")) {
+                const overlay = document.createElement("div");
+                overlay.className = "sidebar-overlay";
+                overlay.style.position = "fixed";
+                overlay.style.inset = "0";
+                overlay.style.backgroundColor = "rgba(0,0,0,0.5)";
+                overlay.style.zIndex = "1039"; // Below sidebar, above content
+                content.appendChild(overlay);
+                overlay.addEventListener("click", () => {
+                  // Close on overlay click
+                  sidebar.classList.remove("show");
+                  overlay.remove();
+                });
+              }
+            } else {
+              const overlay = document.querySelector(".sidebar-overlay");
+              if (overlay) {
+                overlay.remove();
+              }
+            }
+          });
+        }
+
+        // Close mobile menu on link click
+        const sidebarLinks = document.querySelectorAll(".sidebar a");
+        sidebarLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth < 992 && sidebar.classList.contains("show")) {
+              sidebar.classList.remove("show");
+              const overlay = document.querySelector(".sidebar-overlay");
+              if (overlay) overlay.remove();
+            }
+          });
+        });
+
+        // Remove mobile overlay on resize to desktop
+        function handleResize() {
+          if (window.innerWidth >= 992) {
+            sidebar.classList.remove("show"); // Ensure mobile state is closed
+            const overlay = document.querySelector(".sidebar-overlay");
+            if (overlay) {
+              overlay.remove();
+            }
+          } else {
+            // If resizing back to mobile and sidebar was collapsed, un-collapse it
+            // as 'collapsed' state is only for desktop view in this setup.
+            if (sidebar.classList.contains("collapsed")) {
+              // You might want to decide if it should remain visually collapsed
+              // or revert to the default mobile view (non-collapsed)
+              // sidebar.classList.remove('collapsed');
+              // logo.src = "Logo Contrack.png";
+              // toggleIcon.classList.remove('fa-chevron-right');
+              // toggleIcon.classList.add('fa-chevron-left');
+            }
+          }
+        }
+        window.addEventListener("resize", handleResize);
+
+        // Initial check in case the page loads on a larger screen
+        handleResize();
+      });
+
+      // Example functions (keep if needed for actual logic)
+      function filterVehicles(status) {
+        console.log("Filtrando veículos por status:", status);
+        // Implementação real seria feita via AJAX ou manipulação DOM
+      }
+      function linkContract(clientId, contractId) {
+        console.log(`Vinculando contrato ${contractId} ao cliente ${clientId}`);
+        // Implementação real seria feita via AJAX
+      }
+      function viewContractHistory(contractId) {
+        console.log(`Visualizando histórico do contrato ${contractId}`);
+        // Implementação real seria feita via AJAX ou abrindo modal
+      }
+    </script>
+  </body>
+</html>

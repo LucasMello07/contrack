@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Contrack</title>
+  <style>
+    /* Reset de margens e fontes */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f7f9fc;
+      color: #333;
+    }
+
+    /* Estilo da barra de navegação */
+    nav {
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    nav h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    nav p {
+      font-size: 16px;
+    }
+
+    /* Estilos do layout da dashboard */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      margin-top: 20px;
+    }
+
+    /* Cartões de conteúdo */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Estilo do conteúdo dentro de cada card */
+    .card-content {
+      padding: 30px;
+      text-align: center;
+    }
+    .card-content h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #003366;
+    }
+    .card-content p {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .card-content a {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #003366;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .card-content a:hover {
+      background-color: #00509e;
+    }
+
+    /* Ícones no topo dos cartões */
+    .card-icon {
+      font-size: 50px;
+      color: #003366;
+      margin-bottom: 20px;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .dashboard {
+        padding: 20px;
+      }
+      .card-content h2 {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav h1 {
+        font-size: 24px;
+      }
+      .dashboard {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Dashboard - Contrack</h1>
+    <p>Bem-vindo, [Nome do Usuário]</p>
+  </nav>
+  <div class="dashboard">
+    <div class="card">
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h2>Clientes Comerciais</h2>
+        <p>Gerencie e visualize os dados de seus clientes comerciais.</p>
+        <a href="#">Acessar</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="fas fa-file-contract"></i>
+        </div>
+        <h2>Contratos</h2>
+        <p>Visualize, edite e gerencie seus contratos de forma eficiente.</p>
+        <a href="#">Acessar</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="fas fa-broadcast-tower"></i>
+        </div>
+        <h2>Veículos de Comunicação</h2>
+        <p>Gerencie os veículos de comunicação usados em seus contratos.</p>
+        <a href="#">Acessar</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <h2>Agências de Marketing</h2>
+        <p>Controle as agências de marketing envolvidas nas campanhas.</p>
+        <a href="#">Acessar</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <h2>Produtos e Serviços</h2>
+        <p>Gerencie os produtos e serviços oferecidos pela empresa.</p>
+        <a href="#">Acessar</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h2>Relatórios</h2>
+        <p>Crie e visualize relatórios detalhados sobre as operações.</p>
+        <a href="#">Acessar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Importação de ícones -->
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>

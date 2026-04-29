@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <title>Contrack - Gestão de Contratos Comerciais</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="assets/img/contrack/LogoContrack.png">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/boxicon.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <nav id="main_nav" class="navbar navbar-expand-lg navbar-light bg-white shadow">
+        <div class="container d-flex justify-content-around align-items-center">
+            <a class="navbar-brand" href="#">
+                <img src="assets/img/contrack/LogoContrack.png" alt="Logo Contrack" height="40">
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbar-toggler-success">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar-toggler-success">
+                <ul class="nav navbar-nav ms-auto d-flex justify-content-end text-center text-dark">
+                    <li class="nav-item"><a class="nav-link btn-outline-primary rounded-pill px-3"
+                            href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link btn-outline-primary rounded-pill px-3"
+                            href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link btn-outline-primary rounded-pill px-3"
+                            href="#equipe">Equipe</a></li>
+                    <li class="nav-item"><a class="nav-link btn-outline-primary rounded-pill px-3"
+                            href="#planos">Planos</a></li>
+                    <li class="nav-item"><a class="nav-link btn-outline-primary rounded-pill px-3"
+                            href="#contato">Contato</a></li>
+                </ul>
+                <div class="navbar d-flex justify-content-center align-items-center">
+                    <a class="nav-link d-flex justify-content-center align-items-center" href="#">Entrar<i
+                            class='bx bx-user-circle bx-sm text-primary'></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <section id="inicio" class="banner-wrapper bg-light">
+        <div id="index_banner" class="banner-vertical-center-index container-fluid pt-5">
+            <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                <ol class="carousel-indicators">
+                    <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></li>
+                    <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></li>
+                    <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></li>
+                </ol>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row py-5 d-flex align-items-center">
+                            <div class="col-lg-8 offset-2 text-left">
+                                <h1 class="h1 text-primary display-3 pb-3">Plataforma inteligente para <strong>Gestão
+                                        de Contratos</strong></h1>
+                                <p class="text-muted">Solução completa para empresas de radiodifusão, agências de
+                                    marketing e clientes comerciais.</p>
+                                <a class="btn btn-outline-primary btn-lg rounded-pill px-4" href="#sobre">Explorar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row py-5 d-flex align-items-center">
+                            <div class="col-lg-8 offset-2 text-left">
+                                <h1 class="h1 text-primary display-3 pb-3">Controle completo de <strong>clientes e
+                                        veículos</strong></h1>
+                                <p class="text-muted">Gerencie agências, veículos e termos contratuais com flexibilidade
+                                    e praticidade.</p>
+                                <a class="btn btn-outline-primary btn-lg rounded-pill px-4" href="#planos">Ver
+                                    recursos</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row py-5 d-flex align-items-center">
+                            <div class="col-lg-8 offset-2 text-left">
+                                <h1 class="h1 text-primary display-3 pb-3">Alertas, relatórios e <strong>assinatura
+                                        digital</strong></h1>
+                                <p class="text-muted">Automatize notificações, acompanhe contratos e conclua processos
+                                    com segurança.</p>
+                                <a class="btn btn-outline-primary btn-lg rounded-pill px-4" href="#contato">Saiba
+                                    mais</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-bs-slide="prev">
+                    <i class='bx bx-chevron-left'></i>
+                    <span class="visually-hidden">Anterior</span>
+                </a>
+                <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-bs-slide="next">
+                    <i class='bx bx-chevron-right'></i>
+                    <span class="visually-hidden">Próximo</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+
+    <section class="bg-light w-100" id="sobre">
+        <div class="container">
+            <div class="row d-flex align-items-center py-5">
+                <div class="col-lg-6 text-start">
+                    <h1 class="h2 py-5 text-primary typo-space-line">Sobre nós</h1>
+                    <p class="light-300">
+                        Contrack é uma plataforma inovadora que transforma a gestão de contratos comerciais. Surgiu da
+                        nessecidade de gerenciar contratos de forma eficiente e segura.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="./assets/img/contrack/banner-img-02.svg">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="why-us banner-bg bg-light w-100">
+        <div class="container">
+            <div class="row">
+                <div class="banner-img col-lg-5">
+                    <img src="./assets/img/work.svg" class="rounded img-fluid" alt="">
+                </div>
+                <div class="banner-content col-lg-7 align-self-end">
+                    <h2 class="h2 pb-3">Por que escolher o Contrack?</h2>
+                    <p class="text-muted pb-5 light-300">
+                        O Contrack é a solução ideal para empresas de radiodifusão, agências de marketing e clientes.
+                        <strong class="text-secondary">Gerencie os contratos em apenas um lugar</strong>, sem papel e
+                        totalmente digital.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="bg-light w-100 py-5">
+        <div class="container my-4">
+            <div class="row text-center">
+                <div class="objective col-lg-4">
+                    <div class="objective-icon card m-auto py-4 mb-2 mb-sm-4 bg-primary shadow-lg">
+                        <i class="display-4 bx bxs-bulb text-light"></i>
+                    </div>
+                    <h2 class="objective-heading h3 mb-2 mb-sm-4 light-300">Nossa Visão</h2>
+                    <p class="light-300">
+                        Acreditamos que a tecnologia pode transformar a forma como as empresas gerenciam seus
+                        contratos.
+                    </p>
+                </div>
+                <div class="objective col-lg-4 mt-sm-0 mt-4">
+                    <div class="objective-icon card m-auto py-4 mb-2 mb-sm-4 bg-primary shadow-lg">
+                        <i class='display-4 bx bx-revision text-light'></i>
+                    </div>
+                    <h2 class="objective-heading h3 mb-2 mb-sm-4 light-300">Nossa Missão</h2>
+                    <p class="light-300">
+                        Nossa missão é fornecer uma plataforma completa e intuitiva para a gestão de contratos
+                        comerciais, facilitando o dia a dia das empresas.
+                    </p>
+                </div>
+                <div class="objective col-lg-4 mt-sm-0 mt-4">
+                    <div class="objective-icon card m-auto py-4 mb-2 mb-sm-4 bg-primary shadow-lg">
+                        <i class="display-4 bx bxs-select-multiple text-light"></i>
+                    </div>
+                    <h2 class="objective-heading h3 mb-2 mb-sm-4 light-300">Nosso Compromisso</h2>
+                    <p class="light-300">
+                        Estamos comprometidos em oferecer um serviço de alta qualidade, com suporte técnico e
+                        atualizações constantes.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipe -->
+    <section class="bg-light w-100" id="equipe">
+        <div class="container pt-5 pb-3 d-lg-flex align-items-center gx-5">
+
+            <div class="col-lg-3">
+                <h2 class="h2 py-5 typo-space-line">Nossa Equipe</h2>
+                <p class="text-muted light-300">
+                    Nossa equipe é composta por profissionais experientes e apaixonados por tecnologia. Estamos
+                    comprometidos em oferecer soluções inovadoras e de alta qualidade para nossos clientes.
+                </p>
+            </div>
+
+            <div class="col-lg-9 row">
+                <div id="teamCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="row">
+                                <div class="col-md-4 col-12">
+                                    <div class="team-member text-center">
+                                        <img class="team-member-img img-fluid rounded-circle p-4"
+                                            src="./assets/img/team-02.jpg" alt="John Doe">
+                                        <ul
+                                            class="team-member-caption list-unstyled text-center pt-4 text-muted light-300">
+                                            <li>Ana Silva</li>
+                                            <li>Business Development</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-12">
+                                    <div class="team-member text-center">
+                                        <img class="team-member-img img-fluid rounded-circle p-4"
+                                            src="./assets/img/team-03.jpg" alt="John Doe">
+                                        <ul
+                                            class="team-member-caption list-unstyled text-center pt-4 text-muted light-300">
+                                            <li>Mario Oliveira</li>
+                                            <li>Business Development</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-12">
+                                    <div class="team-member text-center">
+                                        <img class="team-member-img img-fluid rounded-circle p-4"
+                                            src="./assets/img/team-04.jpg" alt="John Doe">
+                                        <ul
+                                            class="team-member-caption list-unstyled text-center pt-4 text-muted light-300">
+                                            <li>João Doe</li>
+                                            <li>Business Development</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="row">
+                                <div class="col-md-4 col-12">
+                                    <div class="team-member text-center">
+                                        <img class="team-member-img img-fluid rounded-circle p-4"
+                                            src="./assets/img/team-01.jpg" alt="Anna">
+                                        <ul
+                                            class="team-member-caption list-unstyled text-center pt-4 text-muted light-300">
+                                            <li>Anna</li>
+                                            <li>Marketing</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="d-flex justify-content-around mt-4">
+                        <!-- Controles -->
+                        <button class="btn btn-outline-primary rounded-circle mx-2" type="button"
+                            data-bs-target="#teamCarousel" data-bs-slide="prev">
+                            <i class="bx bx-chevron-left"></i>
+                        </button>
+                        <button class="btn btn-outline-primary rounded-circle mx-2" type="button"
+                            data-bs-target="#teamCarousel" data-bs-slide="next">
+                            <i class="bx bx-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Preço -->
+    <section class="bg-light w-100" id="planos">
+        <div class="container-lg py-5">
+            <div class="col-md-12 m-auto text-center py-5">
+                <h1 class="pricing-header h2 semi-bold-600">Planos</h1>
+                <p class="pricing-footer">
+                    Escolha o plano que melhor se adapta às suas necessidades.
+                </p>
+            </div>
+
+
+            <div class="row px-lg-3">
+
+                <div class="col-md-4 pb-5 pt-sm-0 mt-5 px-xl-3">
+                    <div class="pricing-table card h-100 shadow-sm border-0 py-5">
+                        <div class="pricing-table-body card-body rounded-pill text-center align-self-center p-md-0">
+                            <i class="pricing-table-icon display-3 bx bx-package text-primary"></i>
+                            <h2 class="pricing-table-heading h5 semi-bold-600">Plano Básico</h2>
+                            <p>R$0</p>
+                            <ul class="pricing-table-body text-start text-dark px-4 list-unstyled light-300">
+                                <li><i class="bx bxs-circle me-2"></i>5 contratos</li>
+                                <li><i class="bx bxs-circle me-2"></i>5 assinaturas</li>
+                                <li><i class="bx bxs-circle me-2"></i>1 alerta de vencimento</li>
+                                <li><i class="bx bxs-circle me-2 text-danger"></i>Suporte básico</li>
+                                <li><i class="bx bxs-circle me-2 text-danger"></i>Relatórios básicos</li>
+
+                            </ul>
+                            <div class="pricing-table-footer pt-5">
+                                <a href="#" class="btn rounded-pill px-4 btn-outline-primary light-300">Começar
+                                    agora</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4 pt-sm-0 pt-3 px-xl-3">
+                    <div class="pricing-table card bg-primary h-100 card-rounded shadow-sm border-0 py-5">
+                        <div class="pricing-table-body card-body text-center text-white align-self-center p-md-0">
+                            <i class="pricing-table-icon display-3 bx bx-package text-white py-3"></i>
+                            <h2 class="pricing-table-heading h5 semi-bold-600">Plano Profissional</h2>
+                            <p>R$99/Mês</p>
+                            <ul class="pricing-table-list text-start text-dark px-4 list-unstyled light-300">
+                                <li class="text-white"><i class="bx bxs-circle me-2"></i>50 contratos</li>
+                                <li class="text-white"><i class="bx bxs-circle me-2"></i>50 assinaturas</li>
+                                <li class="text-white"><i class="bx bxs-circle me-2"></i>10 alertas de vencimento</li>
+                                <li class="text-white"><i class="bx bxs-circle me-2"></i>Suporte prioritário</li>
+                                <li class="text-white"><i class="bx bxs-circle me-2"></i>Relatórios básicos</li>
+                            </ul>
+                            <div class="pricing-table-footer pt-5 pb-2">
+                                <a href="#" class="btn rounded-pill px-4 btn-outline-light light-300">Começar agora</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-4 pb-5 pt-sm-0 mt-5 px-xl-3">
+                    <div class="pricing-table card h-100 shadow-sm border-0 py-5">
+                        <div class="pricing-table-body card-body text-center align-self-center p-md-0">
+                            <i class="pricing-table-icon display-3 bx bx-package text-primary"></i>
+                            <h2 class="pricing-table-heading h5 semi-bold-600">Plano Avançado</h2>
+                            <p>R$199/Mês</p>
+                            <ul class="pricing-table-list text-start text-dark px-4 list-unstyled light-300">
+                                <li><i class="bx bxs-circle me-2"></i>contratos ilimitados</li>
+                                <li><i class="bx bxs-circle me-2"></i>assinaturas ilimitadas</li>
+                                <li><i class="bx bxs-circle me-2"></i>alertas ilimitados</li>
+                                <li><i class="bx bxs-circle me-2"></i>Usuários ilimitados</li>
+                                <li><i class="bx bxs-circle me-2"></i>Suporte prioritário</li>
+                                <li><i class="bx bxs-circle me-2"></i>Relatórios personalizados</li>
+                            </ul>
+                            <div class="pricing-table-footer pt-1">
+                                <a href="#" class="btn rounded-pill px-4 btn-outline-primary light-300">Começar
+                                    agora</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="bg-light" id="contato">
+        <div class="container py-4">
+            <div class="row align-items-center justify-content-between">
+                <div class="contact-header col-lg-4">
+                    <h1 class="h2 pb-3 text-primary">Contato</h1>
+                    <h3 class="h4 regular-400">
+                        Entre em contato conosco para mais informações sobre nossos serviços e planos.
+                    </h3>
+                </div>
+                <div class="contact-img col-lg-5 align-items-end col-md-4">
+                    <img src="./assets/img/contrack/banner-img-01.svg">
+                </div>
+            </div>
+        </div>
+        <section class="container py-5">
+
+            <h1 class="col-12 col-xl-8 h2 text-left text-primary pt-3">Crie uma conta e comece a usar o Contrack</h1>
+            <h2 class="col-12 col-xl-8 h4 text-left regular-400">
+                Entre em contato conosco para mais informações sobre nossos serviços e planos.
+            </h2>
+
+
+            <div class="row py-4">
+                <div class="col-lg-4">
+
+                    <div class="contact row mb-4">
+                        <div class="contact-icon col-lg-3 col-3">
+                            <div class="py-3 mb-2 text-center border rounded text-secondary">
+                                <i class='display-6 bx bx-news'></i>
+                            </div>
+                        </div>
+                        <ul class="contact-info list-unstyled col-lg-9 col-9  light-300">
+                            <li class="h5 mb-0">Comercial</li>
+                            <li class="text-muted">Bruno</li>
+                            <li class="text-muted">(19) 99988-7766</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact row mb-4">
+                        <div class="contact-icon col-lg-3 col-3">
+                            <div class="border py-3 mb-2 text-center border rounded text-secondary">
+                                <i class='bx bx-laptop display-6'></i>
+                            </div>
+                        </div>
+                        <ul class="contact-info list-unstyled col-lg-9 col-9 light-300">
+                            <li class="h5 mb-0">Contato Técnico</li>
+                            <li class="text-muted">Bruno</li>
+                            <li class="text-muted">(19) 99988-7766</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact row mb-4">
+                        <div class="contact-icon col-lg-3 col-3">
+                            <div class="border py-3 mb-2 text-center border rounded text-secondary">
+                                <i class='bx bx-money display-6'></i>
+                            </div>
+                        </div>
+                        <ul class="contact-info list-unstyled col-lg-9 col-9 light-300">
+                            <li class="h5 mb-0">Contato Financeiro</li>
+                            <li class="text-muted">Bruno</li>
+                            <li class="text-muted">(19) 99988-7766</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Start Contact Form -->
+                <div class="col-lg-8 ">
+                    <form class="contact-form row" method="post" action="#" role="form">
+
+                        <div class="col-lg-6 mb-4">
+                            <div class="form-floating">
+                                <input type="text" class="form-control form-control-lg light-300" id="floatingname"
+                                    name="inputname" placeholder="Name">
+                                <label for="floatingname light-300">Nome</label>
+                            </div>
+                        </div><!-- End Input Name -->
+
+                        <div class="col-lg-6 mb-4">
+                            <div class="form-floating">
+                                <input type="text" class="form-control form-control-lg light-300" id="floatingemail"
+                                    name="inputemail" placeholder="Email">
+                                <label for="floatingemail light-300">Email</label>
+                            </div>
+                        </div><!-- End Input Email -->
+
+                        <div class="col-lg-6 mb-4">
+                            <div class="form-floating">
+                                <input type="text" class="form-control form-control-lg light-300" id="floatingphone"
+                                    name="inputphone" placeholder="Phone">
+                                <label for="floatingphone light-300">Celular</label>
+                            </div>
+                        </div><!-- End Input Phone -->
+
+                        <div class="col-lg-6 mb-4">
+                            <div class="form-floating">
+                                <input type="text" class="form-control form-control-lg light-300" id="floatingcompany"
+                                    name="inputcompany" placeholder="Company Name">
+                                <label for="floatingcompany light-300">Nome Empresa</label>
+                            </div>
+                        </div><!-- End Input Company Name -->
+
+                        <div class="col-12">
+                            <div class="form-floating mb-4">
+                                <input type="text" class="form-control form-control-lg light-300" id="floatingsubject"
+                                    name="inputsubject" placeholder="Subject">
+                                <label for="floatingsubject light-300">Assunto</label>
+                            </div>
+                        </div><!-- End Input Subject -->
+
+                        <div class="col-12">
+                            <div class="form-floating mb-3">
+                                <textarea class="form-control light-300" rows="8" placeholder="Message"
+                                    id="floatingtextarea"></textarea>
+                                <label for="floatingtextarea light-300">Mensagem</label>
+                            </div>
+                        </div><!-- End Textarea Message -->
+
+                        <div class="col-md-12 col-12 m-auto text-end">
+                            <button type="submit"
+                                class="btn btn-outline-primary rounded-pill px-md-5 px-4 py-2 radius-0 light-300">Enviar
+                                Mensagem</button>
+                        </div>
+
+                    </form>
+                </div>
+                <!-- End Contact Form -->
+            </div>
+        </section>
+    </section>
+    <footer class="bg-primary pt-4">
+        <div class="container px-4">
+            <div class="row py-4">
+                <div class="col-lg-4 col-md-4 col-12 align-left">
+                    <a class="navbar-brand" href="#">
+                        <img src="assets/img/contrack/Logo Branca Vetor.svg" alt="Logo Contrack" height="40">
+                    </a>
+                    <p class="text-light my-lg-4 my-2">
+                        Contrack é uma plataforma inovadora que transforma a gestão de contratos comerciais. Surgiu da
+                        nessecidade de gerenciar contratos de forma eficiente e segura.
+                    </p>
+                    <ul class="list-inline footer-icons light-300">
+                        <li class="list-inline-item m-0">
+                            <a class="text-light" target="_blank" href="http://facebook.com/">
+                                <i class='bx bxl-facebook-square bx-md'></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item m-0">
+                            <a class="text-light" target="_blank" href="https://www.linkedin.com/">
+                                <i class='bx bxl-linkedin-square bx-md'></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item m-0">
+                            <a class="text-light" target="_blank" href="https://www.whatsapp.com/">
+                                <i class='bx bxl-whatsapp-square bx-md'></i>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-4 my-sm-0 mt-4">
+                    <h3 class="h4 pb-lg-3 text-light light-300">Nossa empresa </h3>
+                    <ul class="list-unstyled text-light light-300">
+                        <li class="pb-2">
+                            <i class='bx-fw bx bxs-chevron-right bx-xs'></i><a class="text-decoration-none text-light"
+                                href="index.html">Ínicio</a>
+                        </li>
+                        <li class="pb-2">
+                            <i class='bx-fw bx bxs-chevron-right bx-xs'></i><a
+                                class="text-decoration-none text-light py-1" href="#sobre">Sobre</a>
+                        </li>
+                        <li class="pb-2">
+                            <i class='bx-fw bx bxs-chevron-right bx-xs'></i><a
+                                class="text-decoration-none text-light py-1" href="#equipe">Equipe</a>
+                        </li>
+                        <li class="pb-2">
+                            <i class='bx-fw bx bxs-chevron-right bx-xs'></i><a
+                                class="text-decoration-none text-light py-1" href="#planos">Planos</a>
+                        </li>
+                        <li class="pb-2">
+                            <i class='bx-fw bx bxs-chevron-right bx-xs'></i><a
+                                class="text-decoration-none text-light py-1" href="#contato">Contato</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-4 my-sm-0 mt-4">
+                    <h2 class="h4 pb-lg-3 text-light light-300">Para clientes</h2>
+                    <ul class="list-unstyled text-light light-300">
+                        <li class="pb-2">
+                            <i class='bx-fw bx bx-phone bx-xs'></i><a class="text-decoration-none text-light py-1"
+                                href="tel:19999887766">(19) 999887766</a>
+                        </li>
+                        <li class="pb-2">
+                            <i class='bx-fw bx bx-mail-send bx-xs'></i><a class="text-decoration-none text-light py-1"
+                                href="mailto:info@company.com">info@company.com</a>
+                        </li>
+                        <li class="pb-2">
+                            <i class='bx-fw bx bx-map bx-xs'></i><a class="text-decoration-none text-light py-1"
+                                href="#">Rua dos Testes, 123 - São Paulo, SP</a>
+                        </li>
+                        <li class="py-lg-5 py-md-4 py-sm-2">
+                            © Copyright 2025 Contrack. All Rights Reserved.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/templatemo.js"></script>
+    <script src="assets/js/custom.js"></script>
+</body>
+
+</html>
