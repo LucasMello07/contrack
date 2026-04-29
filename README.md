@@ -3,7 +3,7 @@
 Plataforma para **gestão de empresas de radiodifusão**, focada na automação de contratos publicitários.
 O sistema substitui fluxos analógicos por um processo digital integrado entre agências, clientes e emissora.
 
-[▶ Assista no YouTube]([https://www.youtube.com/watch?v=ARKIoL0ySPY](https://www.youtube.com/watch?v=5496FvJiN4Q)
+[▶ Assista no YouTube](https://www.youtube.com/watch?v=5496FvJiN4Q)
 
 ---
 
